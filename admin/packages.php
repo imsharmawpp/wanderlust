@@ -479,12 +479,12 @@ $page_title = $action==='list'?'Packages':($action==='edit'?'Edit Package':'Add 
                     <input type="text" class="pe-day-title" value="<?=htmlspecialchars($dd['title']??'')?>" placeholder="Day <?=$d?> title..." onclick="event.stopPropagation()">
                     <span class="pe-day-arrow">▼</span>
                   </div>
-                  <div class="pe-day-body <?=$d===1?'open':'?>">
+                  <div class="pe-day-body <?=$d===1?'open':''?>">
                     <div class="pe-day-grid">
                       <div class="pe-day-field">
                         <label>Meals</label>
                         <div class="pe-meals">
-                          <?php foreach(['Breakfast'=>'🌅','Lunch'=>'☀️','Dinner'=>'🌙'] as $ml=>$mi):?>
+                          <?php $meal_options = array('Breakfast'=>'🌅','Lunch'=>'☀️','Dinner'=>'🌙'); foreach($meal_options as $ml=>$mi):?>
                           <label class="pe-meal-opt"><input type="checkbox" value="<?=$ml?>" <?=in_array($ml,$meals_arr)?'checked':''?>><?=$mi?> <?=$ml?></label>
                           <?php endforeach;?>
                         </div>

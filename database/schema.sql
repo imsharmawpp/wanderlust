@@ -27,6 +27,16 @@ INSERT IGNORE INTO `settings` (`setting_key`, `setting_val`) VALUES
 ('site_email','sharma.manish53@gmail.com'),
 ('site_address','Connaught Place, New Delhi - 110001'),
 ('gst_number','07AABCW1234A1Z5'),
+('meta_title','Wanderlust Travel - Book Tour Packages Online'),
+('meta_desc','Book handcrafted India and international tour packages with Wanderlust Travel.'),
+('home_eyebrow','✦ Discover the World with Us'),
+('home_title','Your Dream Holiday Starts Here'),
+('home_subtitle','Handcrafted travel experiences across India & 50+ international destinations'),
+('home_hero_images','https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85
+https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&q=85
+https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?w=1600&q=85'),
+('home_cta_title','Plan Your Perfect Holiday'),
+('home_cta_text','Tell us your dream destination. Our travel experts will craft a personalised itinerary within 24 hours — free of charge.'),
 ('razorpay_key_id',''),
 ('razorpay_key_secret',''),
 ('whatsapp_number','919876543210'),

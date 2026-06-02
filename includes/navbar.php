@@ -1,7 +1,7 @@
-<?php $current = basename($_SERVER['PHP_SELF']); ?>
+<?php $current = basename($_SERVER['PHP_SELF']); $site_phone = setting('site_phone', '+91 98765 43210'); ?>
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="/index.html" class="logo">
+    <a href="/" class="logo">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         <circle cx="14" cy="14" r="14" fill="#2563EB"/>
         <path d="M7 14c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
@@ -39,7 +39,7 @@
       <li><a href="/contact.php">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="tel:+919876543210" class="nav-phone">📞 +91 98765 43210</a>
+      <a href="tel:<?= preg_replace('/[^+0-9]/', '', $site_phone) ?>" class="nav-phone">📞 <?= htmlspecialchars($site_phone) ?></a>
       <?php if (!empty($_SESSION['user_id'])): ?>
         <a href="/dashboard.php" class="btn-outline-sm">My Bookings</a>
         <a href="/logout.php" class="btn-primary-sm">Logout</a>
@@ -48,7 +48,7 @@
         <a href="/contact.php" class="btn-primary-sm">Get Quote</a>
       <?php endif; ?>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
