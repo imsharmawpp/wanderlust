@@ -1,13 +1,13 @@
 <?php
-define('DB_HOST',        'localhost');
-define('DB_NAME',        'u770423744_travel');
-define('DB_USER',        'u770423744_travel');
-define('DB_PASS',        'Travel@9871');
-define('DB_CHARSET',     'utf8mb4');
-define('SITE_URL',       'https://darkslategrey-termite-658154.hostingersite.com');
-define('SITE_NAME',      'Wanderlust Travel');
-define('ADMIN_EMAIL',    'sharma.manish53@gmail.com');
-define('ENQUIRY_EMAIL',  'sharma.manish53@gmail.com');
+define('DB_HOST',        getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME',        getenv('DB_NAME') ?: 'u770423744_travel');
+define('DB_USER',        getenv('DB_USER') ?: 'u770423744_travel');
+define('DB_PASS',        getenv('DB_PASS') ?: 'Travel@9871');
+define('DB_CHARSET',     getenv('DB_CHARSET') ?: 'utf8mb4');
+define('SITE_URL',       getenv('SITE_URL') ?: 'https://darkslategrey-termite-658154.hostingersite.com');
+define('SITE_NAME',      getenv('SITE_NAME') ?: 'Wanderlust Travel');
+define('ADMIN_EMAIL',    getenv('ADMIN_EMAIL') ?: 'sharma.manish53@gmail.com');
+define('ENQUIRY_EMAIL',  getenv('ENQUIRY_EMAIL') ?: 'sharma.manish53@gmail.com');
 
 function db(): PDO {
     static $pdo = null;
@@ -36,6 +36,23 @@ function jsonResponse(array $data, int $code = 200): void {
 }
 function slugify(string $text): string {
     return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(trim($text))), '-');
+}
+
+function settings(array $defaults = []): array {
+    static $settings = null;
+    if ($settings === null) {
+        try {
+            $settings = db()->query("SELECT setting_key, setting_val FROM settings")->fetchAll(PDO::FETCH_KEY_PAIR) ?: [];
+        } catch (Throwable $e) {
+            $settings = [];
+        }
+    }
+    return array_merge($defaults, $settings);
+}
+
+function setting(string $key, ?string $default = ''): string {
+    $settings = settings();
+    return (string)($settings[$key] ?? $default ?? '');
 }
 
 if (session_status() === PHP_SESSION_NONE) session_start();

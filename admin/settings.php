@@ -9,7 +9,8 @@ $saved = false;
 if (isPost()) {
     $allowed = ['site_name','site_phone','site_email','site_address','gst_number',
                 'razorpay_key_id','razorpay_key_secret','whatsapp_number','enquiry_email',
-                'smtp_host','smtp_user','smtp_pass','smtp_port','meta_title','meta_desc'];
+                'smtp_host','smtp_user','smtp_pass','smtp_port','meta_title','meta_desc',
+                'home_eyebrow','home_title','home_subtitle','home_hero_images','home_cta_title','home_cta_text'];
     foreach ($allowed as $k) {
         if (isset($_POST[$k])) {
             $val = sanitize($_POST[$k]);
@@ -86,6 +87,19 @@ $g = fn($k) => $settings[$k] ?? '';
           <div class="af-field full"><label>Default Meta Title</label><input type="text" name="meta_title" value="<?= htmlspecialchars($g('meta_title')) ?>" placeholder="Wanderlust Travel - Book Tour Packages Online" maxlength="70"></div>
           <div class="af-field full"><label>Default Meta Description</label><textarea name="meta_desc" rows="3" maxlength="160" placeholder="India's trusted travel company..."><?= htmlspecialchars($g('meta_desc')) ?></textarea></div>
         </div>
+      </div>
+
+      <div class="af-card">
+        <h3>🧩 Homepage CMS</h3>
+        <div class="af-grid">
+          <div class="af-field"><label>Hero Eyebrow</label><input type="text" name="home_eyebrow" value="<?= htmlspecialchars($g('home_eyebrow')) ?>" placeholder="✦ Discover the World with Us"></div>
+          <div class="af-field"><label>Hero Title</label><input type="text" name="home_title" value="<?= htmlspecialchars($g('home_title')) ?>" placeholder="Your Dream Holiday Starts Here"></div>
+          <div class="af-field full"><label>Hero Subtitle</label><input type="text" name="home_subtitle" value="<?= htmlspecialchars($g('home_subtitle')) ?>" placeholder="Handcrafted travel experiences across India & 50+ destinations"></div>
+          <div class="af-field full"><label>Hero Images (one URL per line)</label><textarea name="home_hero_images" rows="4" placeholder="https://images.unsplash.com/..."><?= htmlspecialchars($g('home_hero_images')) ?></textarea></div>
+          <div class="af-field"><label>CTA Title</label><input type="text" name="home_cta_title" value="<?= htmlspecialchars($g('home_cta_title')) ?>" placeholder="Plan Your Perfect Holiday"></div>
+          <div class="af-field full"><label>CTA Text</label><textarea name="home_cta_text" rows="3" placeholder="Tell us your dream destination..."><?= htmlspecialchars($g('home_cta_text')) ?></textarea></div>
+        </div>
+        <p style="font-size:.78rem;color:#94A3B8;margin-top:.5rem">Featured destinations, tour packages, fixed departures, reviews, and blog cards are pulled dynamically from their CMS modules.</p>
       </div>
 
       <div class="af-actions full">

@@ -359,3 +359,31 @@ body { font-family: var(--font-body); color: var(--text-primary); background: va
   .hamburger.open span:nth-child(2) { opacity: 0; }
   .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 }
+
+/* ===== CMS HOMEPAGE RESPONSIVE POLISH ===== */
+.hero-title { max-width: 980px; margin-left: auto; margin-right: auto; }
+.dest-grid:empty,
+.pkg-grid:empty,
+.review-grid:empty,
+.blog-grid:empty { display: none; }
+.search-box { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.dep-table { min-width: 760px; }
+@media (max-width: 540px) {
+  .container { padding: 0 16px; }
+  .hero { min-height: 760px; }
+  .hero-content { padding-left: 16px; padding-right: 16px; }
+  .search-box { border-radius: 18px; }
+  .search-tabs { overflow-x: auto; justify-content: flex-start; }
+  .stab { white-space: nowrap; flex: 0 0 auto; }
+  .search-fields,
+  .custom-tour-form { grid-template-columns: 1fr; }
+  .search-btn { grid-column: auto; width: 100%; }
+  .dest-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .dest-card { min-height: 220px; }
+  .pkg-filter-tabs { width: 100%; overflow-x: auto; }
+  .ftab { white-space: nowrap; }
+  .hero-stats { width: 100%; }
+  .hstat { flex: 1 1 44%; min-width: 120px; }
+  .whatsapp-float { right: 16px; bottom: 16px; padding-right: 12px; }
+  .whatsapp-float span { display: none; }
+}

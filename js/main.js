@@ -163,16 +163,7 @@ document.querySelectorAll('.pkg-card, .dest-card, .blog-card, .review-card, .wf,
   observer.observe(el);
 });
 
-/* ----- Mobile Menu ----- */
-const hamburger = document.getElementById('hamburger');
-const navLinks  = document.querySelector('.nav-links');
-if (hamburger) {
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('mobile-open');
-    hamburger.classList.toggle('open');
-  });
-}
-
+/* ----- Mobile Menu is handled once near the bottom to avoid double toggles. ----- */
 /* ----- Smooth Scroll for anchor links ----- */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
@@ -197,38 +188,42 @@ document.querySelectorAll('.wish-form').forEach(form => {
   });
 });
 
-/* ----- AJAX Enquiry form (CTA band) ----- */
-const ctaForm = document.querySelector('.cta-form');
-if (ctaForm) {
-  ctaForm.addEventListener('submit', async function(e) {
+/* ----- AJAX Enquiry forms (CTA band + custom tour) ----- */
+document.querySelectorAll('.cta-form').forEach(form => {
+  form.addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = this.querySelector('button');
+    const originalText = btn.textContent;
     btn.textContent = 'Sending...'; btn.disabled = true;
     const fd = new FormData(this);
     try {
       const res  = await fetch('/enquiry.php', { method:'POST', headers:{'X-Requested-With':'XMLHttpRequest'}, body: fd });
       const data = await res.json();
       if (data.success) {
-        ctaForm.innerHTML = '<div style="color:#fff;font-size:1rem;font-weight:600;padding:1rem 0">✅ Thank you! We\'ll call you within 30 minutes.<br><small style="opacity:.8">Reference: '+data.ref+'</small></div>';
+        this.innerHTML = '<div style="color:#fff;font-size:1rem;font-weight:600;padding:1rem 0">✅ Thank you! We\'ll call you within 30 minutes.<br><small style="opacity:.8">Reference: '+data.ref+'</small></div>';
       } else {
-        btn.textContent='Get Free Quote'; btn.disabled=false;
+        btn.textContent = originalText; btn.disabled = false;
         alert(data.errors ? data.errors.join(', ') : 'Something went wrong. Please try again.');
       }
-    } catch(err) { btn.textContent='Get Free Quote'; btn.disabled=false; }
+    } catch(err) { btn.textContent = originalText; btn.disabled = false; }
   });
-}
+});
 
 /* ----- Mobile nav open/close ----- */
+const hamburger = document.getElementById('hamburger');
 const navLinksEl = document.getElementById('navLinks');
 if (hamburger && navLinksEl) {
   hamburger.addEventListener('click', () => {
     const open = navLinksEl.classList.toggle('mobile-open');
-    hamburger.setAttribute('aria-expanded', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
   });
   // Close on outside click
   document.addEventListener('click', e => {
     if (!navLinksEl.contains(e.target) && !hamburger.contains(e.target)) {
       navLinksEl.classList.remove('mobile-open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
     }
   });
 }
