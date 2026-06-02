@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust Travel - Explore India & Beyond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="14" fill="#2563EB"/>
+        <path d="M7 14c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10 19l4-10 4 10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="14" cy="19" r="1.5" fill="#fff"/>
+      </svg>
+      <span>Wanderlust</span>
+    </a>
+    <ul class="nav-links">
+      <li class="has-mega">
+        <a href="packages.php">Packages <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
+        <div class="mega-menu">
+          <div class="mega-col">
+            <h4>Domestic</h4>
+            <a href="packages.php?dest=kashmir">Kashmir</a>
+            <a href="packages.php?dest=himachal">Himachal</a>
+            <a href="packages.php?dest=goa">Goa</a>
+            <a href="packages.php?dest=kerala">Kerala</a>
+            <a href="packages.php?dest=rajasthan">Rajasthan</a>
+            <a href="packages.php?dest=andaman">Andaman</a>
+            <a href="packages.php?dest=northeast">Northeast</a>
+          </div>
+          <div class="mega-col">
+            <h4>International</h4>
+            <a href="packages.php?dest=dubai">Dubai</a>
+            <a href="packages.php?dest=thailand">Thailand</a>
+            <a href="packages.php?dest=bali">Bali</a>
+            <a href="packages.php?dest=maldives">Maldives</a>
+            <a href="packages.php?dest=singapore">Singapore</a>
+            <a href="packages.php?dest=europe">Europe</a>
+            <a href="packages.php?dest=usa">USA</a>
+          </div>
+          <div class="mega-col">
+            <h4>By Type</h4>
+            <a href="packages.php?type=honeymoon">Honeymoon</a>
+            <a href="packages.php?type=family">Family Tours</a>
+            <a href="packages.php?type=group">Group Tours</a>
+            <a href="packages.php?type=adventure">Adventure</a>
+            <a href="packages.php?type=luxury">Luxury</a>
+            <a href="packages.php?type=budget">Budget Trips</a>
+          </div>
+          <div class="mega-featured">
+            <span class="badge">Hot Deal</span>
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="Kashmir">
+            <strong>Kashmir Paradise</strong>
+            <p>6N/7D from ₹24,999</p>
+            <a href="package-detail.php?id=1" class="btn-sm">View Deal</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="hotels.php">Hotels</a></li>
+      <li><a href="about.php">About</a></li>
+      <li><a href="blog.php">Blog</a></li>
+      <li><a href="contact.php">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+911234567890" class="nav-phone">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5C2.5 3.5 3.5 2 5 2s2 1.5 2.5 3-1 2-1 3 2.5 3.5 4 4 2-1.5 3-1 2 2 2 3.5-1.5 2-3 2C6 16.5 1 10 1 5 1 3.5 1.5 3.5 2.5 3.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        +91 98765 43210
+      </a>
+      <a href="login.php" class="btn-outline-sm">Login</a>
+      <a href="contact.php" class="btn-primary-sm">Get Quote</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?w=1600&q=85')"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Discover the World with Us</p>
+    <h1 class="hero-title">Your Dream Holiday<br><span>Starts Here</span></h1>
+    <p class="hero-sub">Handcrafted travel experiences across India & 50+ international destinations</p>
+
+    <!-- SEARCH BOX -->
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="stab active" data-tab="packages">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12V4l6-2 6 2v8l-6 2-6-2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Packages
+        </button>
+        <button class="stab" data-tab="hotels">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="6" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M5 15V9h6v6M8 2v4M5 4h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Hotels
+        </button>
+        <button class="stab" data-tab="custom">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Custom Tour
+        </button>
+      </div>
+
+      <!-- Packages Search -->
+      <div class="search-panel active" id="tab-packages">
+        <div class="search-fields">
+          <div class="sf">
+            <label>Destination</label>
+            <div class="sf-input">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C5.515 1.5 3.5 3.515 3.5 6c0 3.75 4.5 8.5 4.5 8.5S12.5 9.75 12.5 6C12.5 3.515 10.485 1.5 8 1.5z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+              <input type="text" id="dest-pkg" placeholder="Where do you want to go?" autocomplete="off">
+              <div class="suggest-box" id="dest-suggest"></div>
+            </div>
+          </div>
+          <div class="sf">
+            <label>Travel Month</label>
+            <div class="sf-input">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h12M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <select id="travel-month">
+                <option value="">Select Month</option>
+                <option>January</option><option>February</option><option>March</option>
+                <option>April</option><option>May</option><option>June</option>
+                <option>July</option><option>August</option><option>September</option>
+                <option>October</option><option>November</option><option>December</option>
+              </select>
+            </div>
+          </div>
+          <div class="sf">
+            <label>Travellers</label>
+            <div class="sf-input">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M1 14c0-2.761 2.239-4 5-4s5 1.239 5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="5" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M13.5 14c0-1.5-.5-2.8-2-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input type="number" id="travellers" placeholder="2 Adults" min="1" max="20" value="2">
+            </div>
+          </div>
+          <button class="search-btn" onclick="searchPackages()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Search
+          </button>
+        </div>
+        <div class="quick-tags">
+          <span>Popular:</span>
+          <a href="packages.php?dest=kashmir">Kashmir</a>
+          <a href="packages.php?dest=goa">Goa</a>
+          <a href="packages.php?dest=dubai">Dubai</a>
+          <a href="packages.php?dest=bali">Bali</a>
+          <a href="packages.php?dest=maldives">Maldives</a>
+          <a href="packages.php?dest=kerala">Kerala</a>
+        </div>
+      </div>
+
+      <!-- Hotels Search -->
+      <div class="search-panel" id="tab-hotels">
+        <div class="search-fields">
+          <div class="sf">
+            <label>City / Hotel</label>
+            <div class="sf-input">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C5.515 1.5 3.5 3.515 3.5 6c0 3.75 4.5 8.5 4.5 8.5S12.5 9.75 12.5 6C12.5 3.515 10.485 1.5 8 1.5z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+              <input type="text" placeholder="Enter city or hotel name">
+            </div>
+          </div>
+          <div class="sf">
+            <label>Check-in</label>
+            <div class="sf-input">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h12M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input type="date" id="checkin">
+            </div>
+          </div>
+          <div class="sf">
+            <label>Check-out</label>
+            <div class="sf-input">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h12M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input type="date" id="checkout">
+            </div>
+          </div>
+          <button class="search-btn" onclick="window.location.href='hotels.php'">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Tour -->
+      <div class="search-panel" id="tab-custom">
+        <div class="custom-tour-form">
+          <div class="sf">
+            <label>Destinations</label>
+            <div class="sf-input">
+              <input type="text" placeholder="E.g. Goa + Kerala + Mumbai">
+            </div>
+          </div>
+          <div class="sf">
+            <label>Trip Duration</label>
+            <div class="sf-input">
+              <select>
+                <option>3-5 Days</option><option>5-7 Days</option>
+                <option>7-10 Days</option><option>10-14 Days</option><option>14+ Days</option>
+              </select>
+            </div>
+          </div>
+          <div class="sf">
+            <label>Budget (Per Person)</label>
+            <div class="sf-input">
+              <select>
+                <option>Under ₹15,000</option><option>₹15k - ₹30k</option>
+                <option>₹30k - ₹60k</option><option>₹60k - ₹1L</option><option>₹1L+</option>
+              </select>
+            </div>
+          </div>
+          <button class="search-btn" onclick="window.location.href='custom-tour.php'">
+            Plan Trip
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><strong>50,000+</strong><span>Happy Travellers</span></div>
+      <div class="hstat-divider"></div>
+      <div class="hstat"><strong>500+</strong><span>Packages</span></div>
+      <div class="hstat-divider"></div>
+      <div class="hstat"><strong>50+</strong><span>Destinations</span></div>
+      <div class="hstat-divider"></div>
+      <div class="hstat"><strong>15+</strong><span>Years of Trust</span></div>
+    </div>
+  </div>
+
+  <div class="hero-controls">
+    <button class="hc-btn" id="prev-slide">&#8592;</button>
+    <div class="hc-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <button class="hc-btn" id="next-slide">&#8594;</button>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container trust-inner">
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2l2.4 6.5H20l-5.4 3.9 2.1 6.5L11 15l-5.7 3.9 2.1-6.5L2 8.5h6.6L11 2z" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>4.9★ Rated on Google</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3C7.134 3 4 6.134 4 10c0 5.25 7 12 7 12s7-6.75 7-12c0-3.866-3.134-7-7-7z" stroke="#2563EB" stroke-width="1.6"/><circle cx="11" cy="10" r="2.5" stroke="#2563EB" stroke-width="1.6"/></svg>
+      <span>IATA & TAAI Certified</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="5" width="16" height="13" rx="2" stroke="#2563EB" stroke-width="1.6"/><path d="M3 9h16M8 5V3M14 5V3" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Zero Cancellation Fee*</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3l1.5 5h5.5l-4.5 3.3 1.7 5.2L11 13.4l-4.2 3.1 1.7-5.2L4 8h5.5L11 3z" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Best Price Guarantee</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#2563EB" stroke-width="1.6"/><path d="M8 11l2 2 4-4" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>24/7 Travel Support</span>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATION CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Explore by Category</p>
+        <h2>Where Would You Like to Go?</h2>
+      </div>
+      <a href="packages.php" class="view-all">View All Packages →</a>
+    </div>
+    <div class="dest-grid">
+      <a href="packages.php?dest=kashmir" class="dest-card dest-tall">
+        <img src="https://images.unsplash.com/photo-1566837945700-30057527ade0?w=600&q=80" alt="Kashmir">
+        <div class="dest-overlay">
+          <span class="dest-tag">Domestic</span>
+          <h3>Kashmir</h3>
+          <p>From ₹24,999 · 5N/6D</p>
+        </div>
+      </a>
+      <a href="packages.php?dest=bali" class="dest-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
+        <div class="dest-overlay">
+          <span class="dest-tag">International</span>
+          <h3>Bali</h3>
+          <p>From ₹39,999 · 5N/6D</p>
+        </div>
+      </a>
+      <a href="packages.php?dest=dubai" class="dest-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai">
+        <div class="dest-overlay">
+          <span class="dest-tag">International</span>
+          <h3>Dubai</h3>
+          <p>From ₹49,999 · 4N/5D</p>
+        </div>
+      </a>
+      <a href="packages.php?dest=kerala" class="dest-card">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80" alt="Kerala">
+        <div class="dest-overlay">
+          <span class="dest-tag">Domestic</span>
+          <h3>Kerala</h3>
+          <p>From ₹19,999 · 4N/5D</p>
+        </div>
+      </a>
+      <a href="packages.php?dest=maldives" class="dest-card dest-tall">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives">
+        <div class="dest-overlay">
+          <span class="dest-tag">International</span>
+          <h3>Maldives</h3>
+          <p>From ₹74,999 · 4N/5D</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PACKAGES -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Handpicked for You</p>
+        <h2>Featured Tour Packages</h2>
+      </div>
+      <div class="pkg-filter-tabs">
+        <button class="ftab active" data-filter="all">All</button>
+        <button class="ftab" data-filter="domestic">Domestic</button>
+        <button class="ftab" data-filter="international">International</button>
+        <button class="ftab" data-filter="honeymoon">Honeymoon</button>
+      </div>
+    </div>
+    <div class="pkg-grid" id="pkg-grid">
+      <!-- Cards populated via JS / PHP in production -->
+      <div class="pkg-card" data-cat="domestic honeymoon">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1566837945700-30057527ade0?w=500&q=80" alt="Kashmir">
+          <span class="pkg-badge hot">Hot Deal</span>
+          <button class="wishlist-btn" title="Save">♡</button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-meta"><span class="pkg-dest">Kashmir</span><span class="pkg-dur">6N/7D</span></div>
+          <h3 class="pkg-title">Kashmir Paradise Tour</h3>
+          <div class="pkg-inc">
+            <span title="Hotel">🏨</span>
+            <span title="Meals">🍽️</span>
+            <span title="Transport">🚌</span>
+            <span title="Sightseeing">🗺️</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <del>₹32,000</del>
+              <strong>₹24,999</strong>
+              <small>per person</small>
+            </div>
+            <a href="package-detail.php?id=1" class="btn-pkg">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card" data-cat="international">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali">
+          <span class="pkg-badge sale">Sale</span>
+          <button class="wishlist-btn" title="Save">♡</button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-meta"><span class="pkg-dest">Bali, Indonesia</span><span class="pkg-dur">5N/6D</span></div>
+          <h3 class="pkg-title">Bali Bliss Package</h3>
+          <div class="pkg-inc">
+            <span>🏨</span><span>🍽️</span><span>✈️</span><span>🗺️</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <del>₹52,000</del>
+              <strong>₹39,999</strong>
+              <small>per person</small>
+            </div>
+            <a href="package-detail.php?id=2" class="btn-pkg">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card" data-cat="domestic">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Himachal">
+          <button class="wishlist-btn" title="Save">♡</button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-meta"><span class="pkg-dest">Himachal Pradesh</span><span class="pkg-dur">5N/6D</span></div>
+          <h3 class="pkg-title">Himachal Adventure Trail</h3>
+          <div class="pkg-inc">
+            <span>🏨</span><span>🍽️</span><span>🚌</span><span>🏔️</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <del>₹22,000</del>
+              <strong>₹17,499</strong>
+              <small>per person</small>
+            </div>
+            <a href="package-detail.php?id=3" class="btn-pkg">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card" data-cat="international honeymoon">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80" alt="Dubai">
+          <span class="pkg-badge new">New</span>
+          <button class="wishlist-btn" title="Save">♡</button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-meta"><span class="pkg-dest">Dubai, UAE</span><span class="pkg-dur">4N/5D</span></div>
+          <h3 class="pkg-title">Dubai Luxury Experience</h3>
+          <div class="pkg-inc">
+            <span>🏨</span><span>🍽️</span><span>✈️</span><span>🗺️</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <del>₹65,000</del>
+              <strong>₹49,999</strong>
+              <small>per person</small>
+            </div>
+            <a href="package-detail.php?id=4" class="btn-pkg">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card" data-cat="domestic honeymoon">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=500&q=80" alt="Kerala">
+          <button class="wishlist-btn" title="Save">♡</button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-meta"><span class="pkg-dest">Kerala</span><span class="pkg-dur">4N/5D</span></div>
+          <h3 class="pkg-title">Kerala Backwaters Honeymoon</h3>
+          <div class="pkg-inc">
+            <span>🏨</span><span>🍽️</span><span>🚌</span><span>🛶</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <del>₹28,000</del>
+              <strong>₹21,999</strong>
+              <small>per person</small>
+            </div>
+            <a href="package-detail.php?id=5" class="btn-pkg">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card" data-cat="international">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives">
+          <span class="pkg-badge hot">Trending</span>
+          <button class="wishlist-btn" title="Save">♡</button>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-meta"><span class="pkg-dest">Maldives</span><span class="pkg-dur">4N/5D</span></div>
+          <h3 class="pkg-title">Maldives Water Villa Escape</h3>
+          <div class="pkg-inc">
+            <span>🏨</span><span>🍽️</span><span>✈️</span><span>🤿</span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">
+              <del>₹95,000</del>
+              <strong>₹74,999</strong>
+              <small>per person</small>
+            </div>
+            <a href="package-detail.php?id=6" class="btn-pkg">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="packages.php" class="btn-load-more">Load More Packages</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why-us">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left">
+        <p class="eyebrow">Why Wanderlust</p>
+        <h2>Your Travel, Our Passion</h2>
+        <p>We've been crafting unforgettable journeys since 2009. From budget trips to luxury escapes, we handle every detail so you can focus on the experience.</p>
+        <div class="why-features">
+          <div class="wf">
+            <div class="wf-icon">✓</div>
+            <div>
+              <strong>Expert Destination Specialists</strong>
+              <p>Our team has personally visited every destination we sell</p>
+            </div>
+          </div>
+          <div class="wf">
+            <div class="wf-icon">✓</div>
+            <div>
+              <strong>Transparent Pricing</strong>
+              <p>No hidden charges. What you see is what you pay</p>
+            </div>
+          </div>
+          <div class="wf">
+            <div class="wf-icon">✓</div>
+            <div>
+              <strong>Flexible Payment Plans</strong>
+              <p>Book now with just 25% advance, pay the rest later</p>
+            </div>
+          </div>
+          <div class="wf">
+            <div class="wf-icon">✓</div>
+            <div>
+              <strong>24/7 On-Trip Support</strong>
+              <p>Emergency helpline active throughout your journey</p>
+            </div>
+          </div>
+        </div>
+        <a href="about.php" class="btn-blue">Know More About Us</a>
+      </div>
+      <div class="why-right">
+        <div class="why-img-grid">
+          <img src="https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?w=400&q=80" alt="Travel">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80" alt="Travel">
+          <div class="why-stat-card">
+            <strong>15+</strong>
+            <span>Years of<br>Experience</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=400&q=80" alt="Travel">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIXED DEPARTURES -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Book Your Seat</p>
+        <h2>Upcoming Fixed Departures</h2>
+      </div>
+      <a href="departures.php" class="view-all">View All Dates →</a>
+    </div>
+    <div class="dep-table-wrap">
+      <table class="dep-table">
+        <thead>
+          <tr><th>Destination</th><th>Departure</th><th>Duration</th><th>Price</th><th>Seats Left</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kashmir Paradise</strong><small>Srinagar → Gulmarg → Pahalgam</small></td>
+            <td>15 Jul 2025</td><td>6N/7D</td>
+            <td>₹24,999<small>/person</small></td>
+            <td><span class="seats low">4 left</span></td>
+            <td><span class="status-badge available">Open</span></td>
+            <td><a href="booking.php?pkg=1&dep=1" class="btn-book">Book Now</a></td>
+          </tr>
+          <tr>
+            <td><strong>Bali Bliss</strong><small>Kuta → Ubud → Seminyak</small></td>
+            <td>20 Jul 2025</td><td>5N/6D</td>
+            <td>₹39,999<small>/person</small></td>
+            <td><span class="seats ok">12 left</span></td>
+            <td><span class="status-badge available">Open</span></td>
+            <td><a href="booking.php?pkg=2&dep=2" class="btn-book">Book Now</a></td>
+          </tr>
+          <tr>
+            <td><strong>Dubai Luxury</strong><small>Downtown → Marina → Desert Safari</small></td>
+            <td>25 Jul 2025</td><td>4N/5D</td>
+            <td>₹49,999<small>/person</small></td>
+            <td><span class="seats low">2 left</span></td>
+            <td><span class="status-badge filling">Filling Fast</span></td>
+            <td><a href="booking.php?pkg=4&dep=3" class="btn-book">Book Now</a></td>
+          </tr>
+          <tr>
+            <td><strong>Kerala Backwaters</strong><small>Kochi → Alleppey → Munnar</small></td>
+            <td>1 Aug 2025</td><td>4N/5D</td>
+            <td>₹21,999<small>/person</small></td>
+            <td><span class="seats ok">18 left</span></td>
+            <td><span class="status-badge available">Open</span></td>
+            <td><a href="booking.php?pkg=5&dep=4" class="btn-book">Book Now</a></td>
+          </tr>
+          <tr>
+            <td><strong>Maldives Escape</strong><small>Malé → Water Villas → Snorkeling</small></td>
+            <td>5 Aug 2025</td><td>4N/5D</td>
+            <td>₹74,999<small>/person</small></td>
+            <td><span class="seats none">Waitlist</span></td>
+            <td><span class="status-badge waitlist">Waitlist</span></td>
+            <td><a href="waitlist.php?pkg=6&dep=5" class="btn-waitlist">Join Waitlist</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head centered">
+      <p class="eyebrow">What Our Travellers Say</p>
+      <h2>50,000+ Happy Journeys</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"Our Kashmir trip was absolutely magical. The team handled everything from houseboat to shikara rides. Can't wait to book again!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">RK</div>
+          <div><strong>Rahul Kumar</strong><small>Delhi · Kashmir Tour</small></div>
+        </div>
+      </div>
+      <div class="review-card featured">
+        <div class="review-stars">★★★★★</div>
+        <p>"Best travel experience ever! Bali package was perfectly planned. Our travel manager was available 24/7. Highly recommend Wanderlust!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">PS">PS</div>
+          <div><strong>Priya Sharma</strong><small>Mumbai · Bali Package</small></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"The Maldives honeymoon package exceeded all expectations. Water villa, couple spa, private beach dinner — absolute perfection!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">AS</div>
+          <div><strong>Amit & Sneha</strong><small>Pune · Maldives Honeymoon</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Plan Your Perfect Holiday</h2>
+        <p>Tell us your dream destination. Our travel experts will craft a personalised itinerary within 24 hours — free of charge.</p>
+      </div>
+      <form class="cta-form" action="enquiry.php" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="tel" name="phone" placeholder="Mobile Number" required>
+        <select name="destination">
+          <option value="">Select Destination</option>
+          <option>Kashmir</option><option>Goa</option><option>Kerala</option>
+          <option>Dubai</option><option>Bali</option><option>Maldives</option>
+          <option>Other</option>
+        </select>
+        <button type="submit" class="btn-white">Get Free Quote</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Travel Inspiration</p>
+        <h2>From Our Travel Blog</h2>
+      </div>
+      <a href="blog.php" class="view-all">All Articles →</a>
+    </div>
+    <div class="blog-grid">
+      <a href="blog.php" class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1566837945700-30057527ade0?w=500&q=80" alt="Kashmir">
+          <span class="blog-cat">Domestic</span>
+        </div>
+        <div class="blog-body">
+          <p class="blog-date">Jun 12, 2025</p>
+          <h3>10 Reasons to Visit Kashmir This Summer</h3>
+          <p>From the breathtaking Dal Lake to the lush Pahalgam valleys, here's why Kashmir tops every traveller's bucket list...</p>
+        </div>
+      </a>
+      <a href="blog.php" class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali">
+          <span class="blog-cat">International</span>
+        </div>
+        <div class="blog-body">
+          <p class="blog-date">Jun 5, 2025</p>
+          <h3>Bali on a Budget: Complete Travel Guide 2025</h3>
+          <p>Think Bali is expensive? Think again. Here's how to experience the island of gods without breaking the bank...</p>
+        </div>
+      </a>
+      <a href="blog.php" class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives">
+          <span class="blog-cat">Honeymoon</span>
+        </div>
+        <div class="blog-body">
+          <p class="blog-date">May 28, 2025</p>
+          <h3>Maldives Honeymoon: Everything You Need to Know</h3>
+          <p>Water villas, private beaches, couple spa — planning the perfect Maldives honeymoon just got easier...</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="14" fill="#2563EB"/>
+            <path d="M7 14c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 19l4-10 4 10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="19" r="1.5" fill="#fff"/>
+          </svg>
+          <span>Wanderlust Travel</span>
+        </div>
+        <p>IATA & TAAI Certified Travel Company. Crafting extraordinary journeys since 2009.</p>
+        <div class="footer-contact">
+          <p>📞 +91 98765 43210</p>
+          <p>✉️ hello@wanderlust.in</p>
+          <p>📍 Connaught Place, New Delhi</p>
+        </div>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="WhatsApp">w</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Domestic Tours</h4>
+        <ul>
+          <li><a href="packages.php?dest=kashmir">Kashmir Tours</a></li>
+          <li><a href="packages.php?dest=himachal">Himachal Tours</a></li>
+          <li><a href="packages.php?dest=goa">Goa Tours</a></li>
+          <li><a href="packages.php?dest=kerala">Kerala Tours</a></li>
+          <li><a href="packages.php?dest=rajasthan">Rajasthan Tours</a></li>
+          <li><a href="packages.php?dest=andaman">Andaman Tours</a></li>
+          <li><a href="packages.php?dest=northeast">Northeast Tours</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>International Tours</h4>
+        <ul>
+          <li><a href="packages.php?dest=dubai">Dubai Tours</a></li>
+          <li><a href="packages.php?dest=thailand">Thailand Tours</a></li>
+          <li><a href="packages.php?dest=bali">Bali Tours</a></li>
+          <li><a href="packages.php?dest=maldives">Maldives Tours</a></li>
+          <li><a href="packages.php?dest=singapore">Singapore Tours</a></li>
+          <li><a href="packages.php?dest=europe">Europe Tours</a></li>
+          <li><a href="packages.php?dest=usa">USA Tours</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.php">About Us</a></li>
+          <li><a href="hotels.php">Hotel Booking</a></li>
+          <li><a href="blog.php">Travel Blog</a></li>
+          <li><a href="contact.php">Contact Us</a></li>
+          <li><a href="contact.php">Careers</a></li>
+          <li><a href="privacy.php">Privacy Policy</a></li>
+          <li><a href="terms.php">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Wanderlust Travel Pvt. Ltd. All rights reserved. | GST: 07AABCW1234A1Z5</p>
+      <div class="payment-icons">
+        <span>We Accept:</span>
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">RuPay</span>
+        <span class="pay-icon">UPI</span>
+        <span class="pay-icon">EMI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY WHATSAPP -->
+<a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20know%20about%20travel%20packages" class="whatsapp-float" target="_blank" rel="noopener">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <path d="M14 2C7.373 2 2 7.373 2 14c0 2.136.558 4.14 1.535 5.876L2 26l6.336-1.511A11.94 11.94 0 0014 26c6.627 0 12-5.373 12-12S20.627 2 14 2z" fill="#25D366"/>
+    <path d="M10.5 8.5c-.3-.6-1-.6-1.3 0L8 10.5c-.2.5 0 1.5.8 2.6.8 1.1 3 3.3 6 4.5 1.3.5 2 .3 2.5-.2l.9-1.3c.4-.5.3-1.3-.3-1.7l-1.7-1c-.5-.3-1.2-.2-1.6.3l-.4.5c-.2.2-.5.3-.8.2C12.3 14 11 12.7 10.5 11.5c-.1-.3 0-.6.2-.8l.5-.5c.4-.4.4-1.1 0-1.5l-1-1.2H10.5z" fill="#fff"/>
+  </svg>
+  <span>Chat with Us</span>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

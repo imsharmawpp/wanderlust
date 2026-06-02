@@ -1,0 +1,105 @@
+/* ===== WANDERLUST ADMIN PANEL CSS ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #2563EB; --blue-light: #EFF6FF; --green: #10B981; --orange: #F59E0B;
+  --red: #EF4444; --purple: #8B5CF6; --teal: #14B8A6;
+  --sidebar-bg: #0F172A; --sidebar-w: 240px;
+  --text-primary: #0F172A; --text-secondary: #475569; --text-muted: #94A3B8;
+  --border: #E2E8F0; --bg: #F8FAFC; --white: #fff;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --radius: 10px; --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+body.admin-body { font-family: var(--font); background: var(--bg); color: var(--text-primary); display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar { width: var(--sidebar-w); background: var(--sidebar-bg); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 100; transition: width 0.3s; flex-shrink: 0; }
+.sidebar.collapsed { width: 60px; }
+.sidebar.collapsed .nav-item span:not(.nav-icon), .sidebar.collapsed .nav-section, .sidebar.collapsed .nav-badge, .sidebar.collapsed .sidebar-logo span { display: none; }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 700; font-size: 0.95rem; color: white; white-space: nowrap; overflow: hidden; }
+.sidebar-nav { padding: 12px 0; flex: 1; }
+.nav-section { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #475569; padding: 16px 16px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 0.875rem; font-weight: 500; color: #94A3B8; text-decoration: none; transition: all 0.2s; border-left: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+.nav-item:hover { color: white; background: rgba(255,255,255,0.06); }
+.nav-item.active { color: white; background: rgba(37,99,235,0.15); border-left-color: var(--blue); }
+.nav-item.danger { color: #EF4444; }
+.nav-item.danger:hover { background: rgba(239,68,68,0.1); }
+.nav-icon { font-size: 1rem; flex-shrink: 0; width: 20px; text-align: center; }
+.nav-badge { background: var(--blue); color: white; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 20px; margin-left: auto; }
+.nav-badge.red { background: var(--red); }
+
+/* MAIN */
+.admin-main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; transition: margin-left 0.3s; }
+
+/* TOPBAR */
+.admin-topbar { height: 60px; background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 16px; padding: 0 24px; position: sticky; top: 0; z-index: 50; }
+.sidebar-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-secondary); padding: 4px; }
+.topbar-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.topbar-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.btn-view-site { font-size: 0.8rem; font-weight: 600; color: var(--blue); border: 1px solid var(--blue); border-radius: 6px; padding: 5px 12px; text-decoration: none; }
+.topbar-notif { position: relative; font-size: 1.1rem; text-decoration: none; }
+.notif-dot { position: absolute; top: -6px; right: -6px; background: var(--red); color: white; font-size: 0.65rem; font-weight: 700; padding: 1px 5px; border-radius: 20px; }
+.admin-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+.admin-user { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 600; }
+
+/* CONTENT */
+.admin-content { padding: 24px; flex: 1; }
+
+/* KPI CARDS */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.kpi-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.kpi-icon.blue   { background: #EFF6FF; }
+.kpi-icon.green  { background: #F0FDF4; }
+.kpi-icon.orange { background: #FFFBEB; }
+.kpi-icon.red    { background: #FEF2F2; }
+.kpi-icon.purple { background: #F5F3FF; }
+.kpi-icon.teal   { background: #F0FDFA; }
+.kpi-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.kpi-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+/* CHARTS */
+.charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px; }
+.chart-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.card-head h3 { font-size: 0.95rem; font-weight: 700; }
+.card-link { font-size: 0.8rem; font-weight: 600; color: var(--blue); text-decoration: none; }
+
+/* TABLES */
+.tables-row { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+.table-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.admin-table th { padding: 10px 12px; text-align: left; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--bg); }
+.admin-table td { padding: 12px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.admin-table td strong { display: block; font-weight: 600; font-size: 0.875rem; }
+.admin-table td small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover td { background: #F8FAFC; }
+
+/* STATUS PILLS */
+.status-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.status-pill.paid, .status-pill.confirmed, .status-pill.completed { background: #F0FDF4; color: var(--green); }
+.status-pill.pending { background: #FFFBEB; color: var(--orange); }
+.status-pill.partial { background: #EFF6FF; color: var(--blue); }
+.status-pill.failed, .status-pill.cancelled { background: #FEF2F2; color: var(--red); }
+.status-pill.refunded { background: #F5F3FF; color: var(--purple); }
+
+.lead-status { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.lead-status.new { background: #FEF2F2; color: var(--red); }
+.lead-status.contacted { background: #FFFBEB; color: var(--orange); }
+.lead-status.quotation_sent { background: #EFF6FF; color: var(--blue); }
+.lead-status.won { background: #F0FDF4; color: var(--green); }
+.lead-status.lost { background: #F1F5F9; color: var(--text-muted); }
+
+.source-pill { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); background: var(--bg); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); }
+
+/* ACTION BUTTONS */
+.btn-action { font-size: 0.78rem; font-weight: 600; color: var(--blue); border: 1px solid var(--blue-light); border-radius: 5px; padding: 4px 10px; text-decoration: none; margin-right: 4px; }
+.btn-action:hover { background: var(--blue); color: white; }
+.btn-whatsapp { font-size: 0.78rem; font-weight: 600; color: #25D366; border: 1px solid #25D366; border-radius: 5px; padding: 4px 10px; text-decoration: none; }
+.btn-whatsapp:hover { background: #25D366; color: white; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .charts-row { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .sidebar { width: 60px; } .admin-main { margin-left: 60px; } .kpi-grid { grid-template-columns: 1fr; } }
